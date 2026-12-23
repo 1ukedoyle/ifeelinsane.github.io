@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Archive</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header id="site-header" class="site-header">
+        <h1 class="site-title" aria-label="ifeelinsane.com" role="button" tabindex="0">
+          <span aria-hidden="true">ifeel<span id="title-word-slot" class="title-word-slot"><span id="title-word" class="title-word">insane</span><span id="title-word-next" class="title-word title-word-next"></span></span><span id="title-suffix" class="title-suffix">.com</span></span>
+        </h1>
+
+        <nav class="tabs" aria-label="Archive sections">
+          <button class="tab-btn active" data-tab="notebook" type="button">Notebook</button>
+          <button class="tab-btn" data-tab="pictures" type="button">Gallery</button>
+        </nav>
+      </header>
+
+      <section id="tab-notebook" class="diary-section tab-panel active">
+        <div class="diary-layout">
+          <div class="diary-shelf">
+            <div class="diary-toolbar">
+              <input
+                type="search"
+                id="diary-search"
+                class="toolbar-input"
+                placeholder="Search entries..."
+                aria-label="Search diary entries by title"
+              />
+              <button
+                id="diary-sort"
+                class="toolbar-select"
+                type="button"
+                aria-label="Sort entries oldest first"
+                aria-pressed="false"
+              >
+                Newest first
+              </button>
+            </div>
+
+            <div id="diary-grid" class="card-grid"></div>
+          </div>
+
+          <article id="entry-pane" class="entry-pane" aria-hidden="true" aria-live="polite">
+            <div class="entry-pane-header">
+              <button id="close-entry" class="close-link" type="button" aria-label="Back">
+                Back
+              </button>
+              <span id="entry-sticky-title" class="entry-sticky-title" aria-hidden="true"></span>
+              <p id="entry-date" class="entry-date"></p>
+            </div>
+            <h3 id="entry-title"></h3>
+            <div id="entry-content" class="entry-content"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-pictures" class="pictures-section tab-panel">
+        <div id="gallery-feed" class="gallery-feed"></div>
+      </section>
+
+      <dialog id="image-viewer" class="image-viewer" aria-label="Full-screen image viewer">
+        <div class="image-viewer-layout">
+          <div class="image-viewer-photo">
+            <img id="image-viewer-image" class="image-viewer-image" src="" alt="" tabindex="-1" />
+          </div>
+          <aside class="image-viewer-details">
+            <div class="image-viewer-details-top">
+              <h2 id="image-viewer-title" class="image-viewer-title"></h2>
+              <button id="image-viewer-close" class="image-viewer-close" type="button" aria-label="Back to gallery">
+                Back
+              </button>
+            </div>
+            <p id="image-viewer-date" class="image-viewer-date"></p>
+            <p id="image-viewer-caption" class="image-viewer-caption"></p>
+          </aside>
+        </div>
+      </dialog>
+
+        <footer class="site-footer">
+            <div class="site-footer-inner">
+                <div class="footer-name">
+                    <a id="about-toggle" class="theme-toggle" href="https://www.instagram.com/1ukedoyle/" target="_blank" rel="noopener noreferrer" aria-label="Open Luke Doyle's Instagram">
+                        Luke Doyle
+                    </a>
+                </div>
+                <div class="footer-actions">
+                    <span>ifeelinsane.com</span>
+                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                        Dark mode
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
