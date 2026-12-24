@@ -462,34 +462,35 @@ body.entry-open .page {
   z-index: 2;
   margin: 0;
   padding: 1rem 0 0.5rem;
+  padding-bottom: 1.5rem;
   background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding-right: 8rem;
 }
 
-.entry-sticky-title {
+.entry-pane-title {
   min-width: 0;
   flex: 1;
-  margin-left: 0.35rem;
+  margin: 0 0 0 0.35rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0;
-  transform: translateY(0.35rem);
-  transition: opacity 180ms ease, transform 180ms ease;
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
-.entry-pane-header.show-sticky-title .entry-sticky-title {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.entry-pane h3 {
-  margin-top: 1.25rem;
+.entry-pane-date {
+  position: absolute;
+  top: 1rem;
+  right: 2.25rem;
+  margin: 0;
+  padding: 0;
 }
 
 .entry-content {
   white-space: pre-line;
   line-height: 1.75;
-  margin-top: 1.25rem;
+  margin-top: 0.45rem;
 }
 
 .close-link {
@@ -553,12 +554,15 @@ body.entry-open .page {
     top: var(--header-height);
     z-index: 31;
     padding: 0.65rem 0;
-    border-bottom: 1px solid transparent;
+    padding-right: 0;
+    border-bottom: 1px solid var(--border);
     transition: border-color 180ms ease;
   }
 
-  .entry-pane-header.show-sticky-title {
-    border-bottom-color: var(--border);
+  .entry-pane-date {
+    position: static;
+    margin: 0;
+    padding-top: 1.1rem;
   }
 
   .diary-section.entry-open .entry-pane {
@@ -572,7 +576,6 @@ body.entry-open .page {
   .entry-pane,
   .site-header,
   .site-header .site-title,
-  .entry-sticky-title,
   .diary-section.entry-open .entry-pane,
   .diary-section.is-closing .entry-pane {
     transition: none;

@@ -17,8 +17,6 @@ searchInput.placeholder = `Search ${entries.length} entries...`;
 const sortToggle = document.getElementById("diary-sort");
 const diarySection = document.getElementById("tab-notebook");
 const entryPane = document.getElementById("entry-pane");
-const entryPaneHeader = document.querySelector(".entry-pane-header");
-const entryStickyTitle = document.getElementById("entry-sticky-title");
 const entryDate = document.getElementById("entry-date");
 const entryTitle = document.getElementById("entry-title");
 const entryContent = document.getElementById("entry-content");
@@ -67,11 +65,9 @@ function renderEntries() {
     row.addEventListener("click", () => {
       entryDate.textContent = entry.date;
       entryTitle.textContent = entry.title;
-      entryStickyTitle.textContent = entry.title;
       entryContent.textContent = entry.content;
       entryPane.setAttribute("aria-hidden", "false");
       entryPane.scrollTop = 0;
-      entryPaneHeader.classList.remove("show-sticky-title");
 
       if (activeEntryRow) {
         activeEntryRow.classList.remove("active");
@@ -84,6 +80,7 @@ function renderEntries() {
       diarySection.classList.remove("is-closing");
       diarySection.classList.add("entry-open");
       document.body.classList.add("entry-open");
+      syncHeaderHeight();
 
       requestAnimationFrame(() => {
         entryPane.scrollTop = 0;
@@ -292,6 +289,17 @@ function animateTitle() {
 
 tabBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
+    const isActiveNotebook = btn.dataset.tab === "notebook" &&
+      btn.classList.contains("active");
+
+    if (isActiveNotebook && diarySection.classList.contains("entry-open")) {
+      finishClosingEntry(false);
+      window.scrollTo(0, 0);
+      syncHeaderHeight();
+      animateTitle();
+      return;
+    }
+
     if (btn.classList.contains("active")) return;
 
     const target = btn.dataset.tab;
@@ -394,15 +402,11 @@ entryPane.addEventListener("scroll", () => updateFooterState("entry"), {
   passive: true,
 });
 
-entryPane.addEventListener("scroll", () => {
-  entryPaneHeader.classList.toggle(
-    "show-sticky-title",
-    entryPane.scrollTop > entryTitle.offsetTop + entryTitle.offsetHeight
-  );
-}, { passive: true });
-
 function syncHeaderHeight() {
-  const isCompact = window.scrollY > 40;
+  const isMobileEntryOpen =
+    window.matchMedia("(max-width: 900px)").matches &&
+    diarySection.classList.contains("entry-open");
+  const isCompact = window.scrollY > 40 || isMobileEntryOpen;
 
   siteHeader.classList.toggle("is-compact", isCompact);
   requestAnimationFrame(() => {
@@ -414,10 +418,6 @@ function syncHeaderHeight() {
 
   if (window.matchMedia("(max-width: 900px)").matches) {
     const headerBottom = siteHeader.getBoundingClientRect().bottom;
-    entryPaneHeader.classList.toggle(
-      "show-sticky-title",
-      entryTitle.getBoundingClientRect().top < headerBottom
-    );
   }
 }
 
