@@ -488,7 +488,12 @@ function renderGallery() {
       .map(
         (img) => `
         <div class="gallery-slide">
-          <img src="${img.src}" alt="${img.alt}" loading="lazy" />
+          <img
+            src="gallery-preview/${img.src}"
+            data-full-src="${img.src}"
+            alt="${img.alt}"
+            loading="lazy"
+          />
         </div>`
       )
       .join("");
@@ -517,9 +522,11 @@ function renderGallery() {
   galleryFeed.querySelectorAll(".gallery-slide img").forEach((image) => {
     image.addEventListener("click", () => {
       const post = galleryPosts.find((item) =>
-        item.images.some((itemImage) => itemImage.src === image.getAttribute("src"))
+        item.images.some(
+          (itemImage) => itemImage.src === image.dataset.fullSrc
+        )
       );
-      imageViewerImage.src = image.src;
+      imageViewerImage.src = image.dataset.fullSrc;
       imageViewerImage.alt = image.alt;
       imageViewerDate.textContent = post?.date || "";
       imageViewerTitle.textContent = post?.title || "";
