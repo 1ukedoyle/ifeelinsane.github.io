@@ -70,12 +70,16 @@
           <aside class="image-viewer-details">
             <div class="image-viewer-details-top">
               <h2 id="image-viewer-title" class="image-viewer-title"></h2>
-              <button id="image-viewer-close" class="image-viewer-close" type="button" aria-label="Back to gallery">
-                Back
-              </button>
+              <div class="image-viewer-meta-row">
+                <span id="image-viewer-date" class="image-viewer-date"></span>
+                <span class="image-viewer-meta-dot" aria-hidden="true">•</span>
+                <span id="image-viewer-location" class="image-viewer-location"></span>
+              </div>
             </div>
-            <p id="image-viewer-date" class="image-viewer-date"></p>
             <p id="image-viewer-caption" class="image-viewer-caption"></p>
+            <button id="image-viewer-close" class="image-viewer-close" type="button" aria-label="Dismiss image viewer">
+              Dismiss
+            </button>
           </aside>
         </div>
       </dialog>
@@ -98,6 +102,7 @@
     </main>
     <script src="diary-data.js"></script>
     <script src="title-data.js"></script>
+    <script src="gallery-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

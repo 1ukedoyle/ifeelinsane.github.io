@@ -434,43 +434,24 @@ document.documentElement.style.setProperty(
 );
 updateFooterState();
 
-const galleryPosts = [
-  {
-    title: "Gerroa Morning",
-    date: "November 7, 2026",
-    caption: "Friends and stunning headland, thanks Marco.",
-    images: [
-      { src: "crew.JPG", alt: "Gerroa, thanks Marco" },
-    ],
-  },
-  {
-    title: "Sublemon",
-    date: "Late 2026",
-    caption: "The president of the laundry polit-bureau",
-    images: [
-      { src: "beach.JPG", alt: "First foam prototype" },
-      { src: "elizabeth.JPG", alt: "Second ply joint test" },
-      { src: "hairborne.JPG", alt: "Detail of edge finish" },
-    ],
-  },
-  {
-    title: "Recent Photos",
-    date: "2026",
-    caption: "A few recent photographs.",
-    images: [
-      { src: "anita.jpg", alt: "Anita" },
-      { src: "crewhigh.jpg", alt: "Crew high" },
-      { src: "gerroasunset.jpg", alt: "Gerroa sunset" },
-      { src: "golf.jpg", alt: "Golf" },
-    ],
-  },
-];
+const galleryPosts = Object.values(
+  galleryImages.reduce((collections, image) => {
+    const collection = collections[image.collection] || {
+      title: image.collection,
+      images: [],
+    };
+    collection.images.push(image);
+    collections[image.collection] = collection;
+    return collections;
+  }, {})
+);
 
 const galleryFeed = document.getElementById("gallery-feed");
 const imageViewer = document.getElementById("image-viewer");
 const imageViewerImage = document.getElementById("image-viewer-image");
 const imageViewerClose = document.getElementById("image-viewer-close");
 const imageViewerDate = document.getElementById("image-viewer-date");
+const imageViewerLocation = document.getElementById("image-viewer-location");
 const imageViewerTitle = document.getElementById("image-viewer-title");
 const imageViewerCaption = document.getElementById("image-viewer-caption");
 
@@ -504,10 +485,13 @@ function renderGallery() {
       </div>
       <div class="gallery-meta">
         <div class="gallery-meta-top">
-          <h2 class="gallery-title">${post.title}</h2>
-          <span class="gallery-date">${post.date}</span>
+          <div class="gallery-title-group">
+            <h2 class="gallery-title"></h2>
+            <p class="gallery-location"></p>
+          </div>
+          <span class="gallery-date"></span>
         </div>
-        ${post.caption ? `<p class="gallery-caption">${post.caption}</p>` : ""}
+        <p class="gallery-caption"></p>
         ${
           isCollection
             ? `<p class="gallery-count">${post.images.length} pictures</p>`
@@ -517,20 +501,56 @@ function renderGallery() {
     `;
 
     galleryFeed.appendChild(article);
+
+    const media = article.querySelector(".gallery-media");
+    const metaTitle = article.querySelector(".gallery-title");
+    const metaDate = article.querySelector(".gallery-date");
+    const metaLocation = article.querySelector(".gallery-location");
+    const metaCaption = article.querySelector(".gallery-caption");
+
+    const updateMeta = (image) => {
+      metaTitle.textContent = image.title;
+      metaDate.textContent = image.date;
+      metaLocation.textContent = image.location;
+      metaCaption.textContent = image.description;
+    };
+
+    const updateActiveSlide = () => {
+      const mediaRect = media.getBoundingClientRect();
+      const mediaCenter = mediaRect.left + mediaRect.width / 2;
+      const slides = [...media.querySelectorAll(".gallery-slide")];
+      const activeSlide = slides.reduce((closest, slide) => {
+        const rect = slide.getBoundingClientRect();
+        const distance = Math.abs(
+          rect.left + rect.width / 2 - mediaCenter
+        );
+        return !closest || distance < closest.distance
+          ? { slide, distance }
+          : closest;
+      }, null)?.slide;
+
+      const activeImage = galleryImages.find(
+        (image) => image.src === activeSlide?.querySelector("img")?.dataset.fullSrc
+      );
+      if (activeImage) updateMeta(activeImage);
+    };
+
+    updateMeta(post.images[0]);
+    media.addEventListener("scroll", updateActiveSlide, { passive: true });
+    updateActiveSlide();
   });
 
   galleryFeed.querySelectorAll(".gallery-slide img").forEach((image) => {
     image.addEventListener("click", () => {
-      const post = galleryPosts.find((item) =>
-        item.images.some(
-          (itemImage) => itemImage.src === image.dataset.fullSrc
-        )
+      const imageRecord = galleryImages.find(
+        (item) => item.src === image.dataset.fullSrc
       );
       imageViewerImage.src = image.dataset.fullSrc;
       imageViewerImage.alt = image.alt;
-      imageViewerDate.textContent = post?.date || "";
-      imageViewerTitle.textContent = post?.title || "";
-      imageViewerCaption.textContent = post?.caption || "";
+      imageViewerDate.textContent = imageRecord?.date || "";
+      imageViewerLocation.textContent = imageRecord?.location || "";
+      imageViewerTitle.textContent = imageRecord?.title || "";
+      imageViewerCaption.textContent = imageRecord?.description || "";
       imageViewer.showModal();
       imageViewerImage.focus({ preventScroll: true });
     });
