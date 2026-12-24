@@ -70,7 +70,8 @@ body.entry-open .page {
 
 .site-header .site-title {
   margin: 0 0 0.75rem;
-  transition: opacity 100ms ease, transform 100ms ease;
+  transition: opacity 100ms ease, transform 100ms ease,
+    font-size 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-header.is-compact .site-title {
@@ -192,6 +193,20 @@ body.entry-open .page {
 
 .tab-btn.active {
   opacity: 1;
+}
+
+.tab-btn {
+  position: relative;
+}
+
+.site-header:not(.is-compact) .tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.28em;
+  height: 1px;
+  background: currentColor;
 }
 
 .tab-panel {
@@ -580,6 +595,10 @@ body.entry-open .page {
   .image-viewer[open] {
     animation: none;
   }
+
+  .image-viewer.is-closing {
+    animation: none;
+  }
 }
 
 .site-footer {
@@ -679,6 +698,10 @@ body.entry-open .page {
 }
 
 @media (max-width: 520px) {
+  .toolbar-input {
+    font-size: 16px;
+  }
+
   .footer-actions {
     flex-direction: column;
     align-items: flex-end;
@@ -775,6 +798,10 @@ body.entry-open .page {
   animation: image-viewer-enter 220ms ease-out;
 }
 
+.image-viewer.is-closing {
+  animation: image-viewer-exit 120ms ease-in forwards;
+}
+
 .image-viewer::backdrop {
   background: rgba(0, 0, 0, 0.56);
 }
@@ -786,16 +813,21 @@ body.entry-open .page {
 }
 
 .image-viewer-photo {
+  position: relative;
   min-width: 0;
-  padding: 1.25rem;
+  padding: 0;
+  box-sizing: border-box;
   border-right: 1px solid var(--border);
   background: #111;
 }
 
 .image-viewer-image {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 2.5rem);
   object-fit: contain;
   border-radius: 6px;
   outline: none;
@@ -871,6 +903,7 @@ body.entry-open .page {
   }
 
   .image-viewer-photo {
+    position: relative;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
@@ -898,6 +931,18 @@ body.entry-open .page {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes image-viewer-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
 

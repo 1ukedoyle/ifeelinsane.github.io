@@ -1,11 +1,3 @@
-const rawDiary = `
-
-December 23, 2026 — ifeelinsane.com
-I am making a website that I quite like. It’s something about ifeel(x).com. And ‘x’ can be anything I (or you) like, and I’m quite pleased by that.
-
-`;
-
-// Split into separate entries wherever there is a blank line
 const entries = rawDiary
   .trim()
   .split(/\n\s*\n/)
@@ -173,59 +165,70 @@ const titleWord = document.getElementById("title-word");
 const titleWordNext = document.getElementById("title-word-next");
 const titleWordSlot = document.getElementById("title-word-slot");
 const titleSuffix = document.getElementById("title-suffix");
-const titleWords = [
-  "cheerful",
-  "nothing",
-  "everything",
-  "allthetime",
-  "thoughful",
-  "hopeful",
-  "curious",
-  "alive",
-  "tired",
-  "free",
-  "insane",
-  "melancholic",
-    "optimistic",
-    "puzzeled",
-    "restless",
-    "excited",
-    "lonely",
-    "overwhelmed",
-    "relieved",
-    "determined",
-    "inspired",
-    "psychic",
-    "nostalgic",
-    "reflective",    
-    "sentimental",
-    "ambivalent",
-    "pissed",
-    "stupid",
-    "bored",
-    "cosmic",
-    "gay",
-    "unhinged",
-    "deranged",
-    "perplexed",
-    "lost",
-    "irrational",
-    "preposterous",
-    "wild",
-    "berserk",
-    "manic",
-    "foolish",
-    "reckless",
-    "unpredictable",
-    "chaotic",
-    "invisible",
-    "misunderstood",
-    "apprehensive",
-    "exasperated",
-    "conscious",
-];
 let titleCycleInterval;
 let titleCycleTimeout;
+let lastFinalWord = "";
+
+function getTimeAwareFinalWord() {
+  const hour = new Date().getHours();
+  const isNight = hour >= 22 || hour < 5;
+
+  let candidate;
+
+  if (Math.random() < 1 / 12) {
+    candidate = "insane";
+  } else if (isNight && Math.random() < 0.8) {
+    candidate = nightTitleWords[
+      Math.floor(Math.random() * nightTitleWords.length)
+    ];
+  } else {
+    candidate = titleWords[Math.floor(Math.random() * titleWords.length)];
+  }
+
+  if (candidate === lastFinalWord) {
+    const alternatives = titleWords.filter((word) => word !== lastFinalWord);
+    candidate = alternatives[Math.floor(Math.random() * alternatives.length)];
+  }
+
+  lastFinalWord = candidate;
+  return candidate;
+}
+
+function updateTitleWordStyle(word) {
+  const availableWidth = siteTitle.clientWidth;
+  const titleStyle = window.getComputedStyle(siteTitle);
+  const temp = document.createElement("span");
+  temp.style.cssText = `
+    position:absolute;
+    visibility:hidden;
+    white-space:nowrap;
+    font-family:${titleStyle.fontFamily};
+    font-size:${titleStyle.fontSize};
+    font-weight:${titleStyle.fontWeight};
+  `;
+  temp.textContent = `ifeel${word}.com`;
+  document.body.appendChild(temp);
+
+  const measuredWidth = temp.getBoundingClientRect().width;
+  const isTooLong = measuredWidth > availableWidth;
+  temp.remove();
+
+  if (!isTooLong) {
+    siteTitle.style.removeProperty("font-size");
+    siteTitle.style.removeProperty("font-family");
+    siteTitle.style.removeProperty("font-weight");
+    return;
+  }
+
+  const baseFontSize = parseFloat(titleStyle.fontSize);
+  const fittedSize = Math.max(
+    14,
+    baseFontSize * availableWidth / measuredWidth
+  );
+  siteTitle.style.fontSize = `${fittedSize}px`;
+  siteTitle.style.fontFamily = "system-ui, -apple-system, sans-serif";
+  siteTitle.style.fontWeight = "700";
+}
 
 function positionTitleSuffix() {
   const slotLeft = titleWordSlot.offsetLeft;
@@ -276,7 +279,8 @@ function animateTitle() {
 
   titleCycleTimeout = setTimeout(() => {
     clearInterval(titleCycleInterval);
-    const finalWord = titleWords[Math.floor(Math.random() * titleWords.length)];
+    const finalWord = getTimeAwareFinalWord();
+    updateTitleWordStyle(finalWord);
     setTitleWord(finalWord);
     titleWord.addEventListener("animationend", () => {
       titleWordSlot.classList.remove("is-ticking");
@@ -297,7 +301,11 @@ tabBtns.forEach((btn) => {
       finishClosingEntry(false);
     }
 
-    tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+    tabBtns.forEach((b) => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.toggleAttribute("aria-current", isActive);
+    });
     tabPanels.forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${target}`);
     });
@@ -445,6 +453,17 @@ const galleryPosts = [
       { src: "hairborne.JPG", alt: "Detail of edge finish" },
     ],
   },
+  {
+    title: "Recent Photos",
+    date: "2026",
+    caption: "A few recent photographs.",
+    images: [
+      { src: "anita.jpg", alt: "Anita" },
+      { src: "crewhigh.jpg", alt: "Crew high" },
+      { src: "gerroasunset.jpg", alt: "Gerroa sunset" },
+      { src: "golf.jpg", alt: "Golf" },
+    ],
+  },
 ];
 
 const galleryFeed = document.getElementById("gallery-feed");
@@ -509,11 +528,33 @@ function renderGallery() {
       imageViewerImage.focus({ preventScroll: true });
     });
   });
+
+  galleryFeed.querySelectorAll(".gallery-media").forEach((media) => {
+    media.scrollLeft = 0;
+  });
 }
 
-imageViewerClose.addEventListener("click", () => imageViewer.close());
+function closeImageViewer() {
+  if (!imageViewer.open || imageViewer.classList.contains("is-closing")) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    imageViewer.close();
+    return;
+  }
+
+  imageViewer.classList.add("is-closing");
+}
+
+imageViewer.addEventListener("animationend", (event) => {
+  if (event.target !== imageViewer || event.animationName !== "image-viewer-exit") return;
+
+  imageViewer.classList.remove("is-closing");
+  imageViewer.close();
+});
+
+imageViewerClose.addEventListener("click", closeImageViewer);
 imageViewer.addEventListener("click", (event) => {
-  if (event.target === imageViewer) imageViewer.close();
+  if (event.target === imageViewer) closeImageViewer();
 });
 
 renderGallery();
