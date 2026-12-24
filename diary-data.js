@@ -1,5 +1,20 @@
 const rawDiary = `
 
+September 13, 2026 — The Lloyd Rees Lookout
+When I chart all the times I’ve come to the Lloyd Rees Lookout, I see the fade outline of my life’s lost weekend, and a story that doesn’t feel like my own anymore. The whiffs I’ve been getting from the past couple of days smell more like the life I would have preferred for myself last year. Even the city doesn’t feel the same as it did. Before I left the apartment on Elizabeth street I would turn off my noise cancellation so that I could breathe in the sounds of the city whilst I still knew it that way. I didn’t know exactly what I was doing then, but go figure, I was onto something.
+
+September 14, 2026 — Call Me By Your Name
+“If you only knew how little I know about the things that matter.”
+I’m having a serendipitous time but I’m strangely disaffected by an incessant yearning that’s been etched into my soul. And now I get the Timothée hype because he looks like [redacted]. 
+“Is it better to speak or to die?”
+Goodness dies in silence. So I think you should speak. 
+I can feel my soul opening up and an immovable object beginning to roll. 
+If only the goodness could rub off on me forever, what a terrific person I might become. 
+
+September 15, 2026 — Preoccupation 
+College feels like I’m losing something though, and it doesn’t feel like going home. It feels more like one big long school camp. It’s making me restless, it’s making me forget. After becoming so used to dwelling, this new preoccupation feels unsettling. I’m worried about parts of me getting lost.
+I would have wondered and thought about my run-in with [redacted] all week in my old world, but here, it feels like I don’t even have the time to remember to move on. 
+
 September 16, 2026 — Piano Keys
 Perhaps I knew what I was doing when I watched ‘Call Me By Your Name’ my first Sunday night at college. I look up to the sounds of rustling branches in the sky as I listen to that piano ballad - ‘Futile Devices,’ it was maybe a good thing it never crossed my mind to watch it last year. I don’t know how else to explain the way those piano keys make me feel other than my anxious youth. It’s something like middle memories of Perth and the ACE camp and the cold optimism of escape.
 
@@ -82,7 +97,7 @@ Feels like all I have to say these days are quotes. There’s a blindfold over m
 At last, reprieve! There’s one of my own.
 There’s something about this picture, the way it feels candidly forced in the twilight glow. The repeating reflections and parallel lines. It feels to me the way I hoped I might’ve been cocooned last year, somewhere high as the sun set. An architectural coziness that leaves you feeling like a modern boy. I found it on the 99th floor and it’s quiet on a Sunday night. 
 I keep a list of the names of the people I’d like to bring up on evenings like this. Trouble is, that’d mean digging some of them out of the grave. “In my defence I have none, for digging up the grave another time.”
-￼
+
 October 14, 2026 — The Races
 It’s in the racecourse and all the white faces. Something that makes all of this feel off. The royalty of capitalism that opposes my youth and stunts me in my sleep. 
 Stimulating but stifling, here it comes, again. 
@@ -287,5 +302,9 @@ December 22, 2026 — Silent Me, Howling Wind
 
 December 23, 2026 — ifeelinsane.com
 I am making a website that I quite like. It’s something about ifeel(x).com. And ‘x’ can be anything I (or you) like, and I’m quite pleased by that.
+
+December 24, 2026 — The Christmas Eve Baby
+At work today a man came into the kitchen with his baby, I believe he was an old staff member at Si Señorita. The baby had these dazzlingly saturated blue eyes that locked onto me. Ishi noticed after me and pointed it out as she always seems to do, so the father said to the baby, “You want the big handsome dishy do you?” They left shortly thereafter but that moment stuck with me. As if through being seen by clean eyes I felt recognised somehow. 
+Driving home after work I thought of swinging my turn wide as I came up to the bend where Boundary St meets Churchill Rd. But I had one of those thoughts again, and sure enough a car appeared coming the other way just a few seconds later. There’s some distinction between intrusive and psychic thoughts that’s hard to distinguish in the first person, nevertheless it seems to be happening more and more often to me. 
 
 `;

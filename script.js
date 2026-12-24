@@ -401,14 +401,16 @@ entryPane.addEventListener("scroll", () => {
   );
 }, { passive: true });
 
-window.addEventListener("scroll", () => {
+function syncHeaderHeight() {
   const isCompact = window.scrollY > 40;
 
   siteHeader.classList.toggle("is-compact", isCompact);
-  document.documentElement.style.setProperty(
-    "--header-height",
-    isCompact ? "2.75rem" : "7.25rem"
-  );
+  requestAnimationFrame(() => {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      `${siteHeader.offsetHeight}px`
+    );
+  });
 
   if (window.matchMedia("(max-width: 900px)").matches) {
     const headerBottom = siteHeader.getBoundingClientRect().bottom;
@@ -417,21 +419,17 @@ window.addEventListener("scroll", () => {
       entryTitle.getBoundingClientRect().top < headerBottom
     );
   }
+}
+
+window.addEventListener("scroll", () => {
+  syncHeaderHeight();
 }, { passive: true });
 
 window.addEventListener("resize", () => {
-  const initiallyCompact = window.scrollY > 40;
-  siteHeader.classList.toggle("is-compact", initiallyCompact);
-  document.documentElement.style.setProperty(
-    "--header-height",
-    initiallyCompact ? "2.75rem" : "7.25rem"
-  );
+  syncHeaderHeight();
 }, { passive: true });
 
-document.documentElement.style.setProperty(
-  "--header-height",
-  window.scrollY > 40 ? "2.75rem" : "7.25rem"
-);
+syncHeaderHeight();
 updateFooterState();
 
 const galleryPosts = Object.values(

@@ -698,6 +698,14 @@ body.entry-open .page {
 }
 
 @media (max-width: 520px) {
+  .page {
+    padding-top: 0.65rem;
+  }
+
+  .site-header {
+    padding-top: 0.35rem;
+  }
+
   .gallery-meta-top {
     align-items: flex-start;
   }
