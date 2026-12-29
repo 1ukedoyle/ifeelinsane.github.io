@@ -311,7 +311,7 @@ December 28, 2026 —Shutting Up Shop
 [redacted]
 
 December 29, 2026 — The Long Way Home
-We were born and there’s no way back. Though I’ve realised this year, that I’ve made my way back, not to the same place I was before, but rather to a familiar moving target, where I feel at home. Two nights before the end of the year, I’ve found the name for my last lesson, “The long way home.” I think it represents the essence of what college turned into for me, and how in these closing days I’ve started to notice the journey of this year from start to finish.
+We were born and there’s no way back. I’ve realised this year, that I’ve made my way back, not to the same place I was before, but rather to a familiar moving target, where I feel at home. Two nights before the end of the year, I’ve found the name for my last lesson, “The long way home.” I think it represents the essence of what college turned into for me, and how in these closing days I’ve started to notice the journey of this year from start to finish.
 I have never minded tying things up in clichés like this, after all they make me feel inside the story, something which makes me believe rather nonsensically that this will all end happily ever after.
 
 `;
