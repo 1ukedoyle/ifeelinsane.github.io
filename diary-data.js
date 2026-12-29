@@ -307,4 +307,11 @@ December 24, 2026 — The Christmas Eve Baby
 At work today a man came into the kitchen with his baby, I believe he was an old staff member at Si Señorita. The baby had these dazzlingly saturated blue eyes that locked onto me. Ishi noticed after me and pointed it out as she always seems to do, so the father said to the baby, “You want the big handsome dishy do you?” They left shortly thereafter but that moment stuck with me. As if through being seen by clean eyes I felt recognised somehow. 
 Driving home after work I thought of swinging my turn wide as I came up to the bend where Boundary St meets Churchill Rd. But I had one of those thoughts again, and sure enough a car appeared coming the other way just a few seconds later. There’s some distinction between intrusive and psychic thoughts that’s hard to distinguish in the first person, nevertheless it seems to be happening more and more often to me. 
 
+December 28, 2026 —Shutting Up Shop
+[redacted]
+
+December 29, 2026 — The Long Way Home
+We were born and there’s no way back. Though I’ve realised this year, that I’ve made my way back, not to the same place I was before, but rather to a familiar moving target, where I feel at home. Two nights before the end of the year, I’ve found the name for my last lesson, “The long way home.” I think it represents the essence of what college turned into for me, and how in these closing days I’ve started to notice the journey of this year from start to finish.
+I have never minded tying things up in clichés like this, after all they make me feel inside the story, something which makes me believe rather nonsensically that this will all end happily ever after.
+
 `;
