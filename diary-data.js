@@ -307,7 +307,7 @@ December 24, 2026 — The Christmas Eve Baby
 At work today a man came into the kitchen with his baby, I believe he was an old staff member at Si Señorita. The baby had these dazzlingly saturated blue eyes that locked onto me. Ishi noticed after me and pointed it out as she always seems to do, so the father said to the baby, “You want the big handsome dishy do you?” They left shortly thereafter but that moment stuck with me. As if through being seen by clean eyes I felt recognised somehow. 
 Driving home after work I thought of swinging my turn wide as I came up to the bend where Boundary St meets Churchill Rd. But I had one of those thoughts again, and sure enough a car appeared coming the other way just a few seconds later. There’s some distinction between intrusive and psychic thoughts that’s hard to distinguish in the first person, nevertheless it seems to be happening more and more often to me. 
 
-December 28, 2026 —Shutting Up Shop
+December 28, 2026 — Shutting Up Shop
 [redacted]
 
 December 29, 2026 — The Long Way Home
